@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="theme-color" content="#131313" />
+  <meta name="theme-color" content="#080808" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sebastián Rodríguez Quintero — Arquitecto &amp; Especialista BIM</title>
   <link rel="canonical" href="https://srs1010.github.io/Portafolio/" />
@@ -749,19 +749,25 @@ section[id] { scroll-margin-top: 5rem; }
     <section id="proyectos" class="section">
       <div class="container">
         <div class="section-header-row reveal">
-          <div>
-            <p class="eyebrow">Portafolio Seleccionado</p>
-            <h2 class="section-title">Proyectos BIM &amp; Arquitectura</h2>
-          </div>
-          <div id="projectFilters" class="filters" role="group" aria-label="Filtrar proyectos">
-            <button type="button" data-filter="all" class="filter-btn active">Todos (4)</button>
-            <button type="button" data-filter="coordinacion" class="filter-btn">Coordinación BIM</button>
-            <button type="button" data-filter="gemelos" class="filter-btn">Gemelos &amp; Nubes</button>
-            <button type="button" data-filter="modelado" class="filter-btn">Diseño &amp; Interior</button>
-          </div>
+          <h2 class="section-title" id="libraryTitle">Biblioteca de proyectos</h2>
         </div>
 
-        <div id="projectsGrid" class="projects-grid reveal"></div>
+        <div class="project-library">
+          <div class="library-toolbar">
+            <div id="projectFilters" class="filters" role="group" aria-label="Filtrar proyectos">
+              <button type="button" data-filter="all" class="filter-btn active" aria-pressed="true">Todos</button>
+              <button type="button" data-filter="coordinacion" class="filter-btn" aria-pressed="false">Coordinación BIM</button>
+              <button type="button" data-filter="gemelos" class="filter-btn" aria-pressed="false">Scan-to-BIM</button>
+              <button type="button" data-filter="modelado" class="filter-btn" aria-pressed="false">Diseño e interiores</button>
+            </div>
+            <div class="library-navigation" role="group" aria-label="Desplazar proyectos">
+              <span class="library-count" id="projectCount" role="status"></span>
+              <button type="button" class="library-arrow" id="projectsPrevious" aria-label="Desplazar hacia la izquierda" aria-controls="projectsGrid" disabled>←</button>
+              <button type="button" class="library-arrow" id="projectsNext" aria-label="Desplazar hacia la derecha" aria-controls="projectsGrid" disabled>→</button>
+            </div>
+          </div>
+          <div id="projectsGrid" class="projects-grid" role="region" aria-labelledby="libraryTitle" tabindex="0"></div>
+        </div>
 
         <div class="behance">
           <div class="behance-header">
@@ -1325,6 +1331,35 @@ const STAGES = [
 ];
 
 const projectsGrid = document.getElementById("projectsGrid");
+const projectCount = document.getElementById("projectCount");
+const projectsPrevious = document.getElementById("projectsPrevious");
+const projectsNext = document.getElementById("projectsNext");
+
+function updateProjectNavigation() {
+  const maximum = projectsGrid.scrollWidth - projectsGrid.clientWidth;
+  projectsPrevious.disabled = projectsGrid.scrollLeft <= 1;
+  projectsNext.disabled = projectsGrid.scrollLeft >= maximum - 1;
+}
+
+function scrollProjects(direction) {
+  const [first, second] = projectsGrid.children;
+  if (!second) return;
+  const step = second.offsetLeft - first.offsetLeft;
+  projectsGrid.scrollBy({
+    left: direction * step,
+    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"
+  });
+}
+
+projectsPrevious.addEventListener("click", () => scrollProjects(-1));
+projectsNext.addEventListener("click", () => scrollProjects(1));
+projectsGrid.addEventListener("scroll", updateProjectNavigation, { passive: true });
+new ResizeObserver(updateProjectNavigation).observe(projectsGrid);
+projectsGrid.addEventListener("keydown", event => {
+  if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+  event.preventDefault();
+  scrollProjects(event.key === "ArrowRight" ? 1 : -1);
+});
 
 function renderProjects(filter = "all") {
   const list = filter === "all" ? PROJECTS : PROJECTS.filter(p => p.category === filter);
@@ -1351,7 +1386,11 @@ function renderProjects(filter = "all") {
     </article>
   `).join("");
 
-  document.querySelectorAll(".project-card").forEach(card => {
+  projectsGrid.scrollLeft = 0;
+  projectCount.textContent = list.length === 1 ? "1 proyecto" : list.length + " proyectos";
+  updateProjectNavigation();
+
+  projectsGrid.querySelectorAll(".project-card").forEach(card => {
     const open = () => openProjectModal(card.dataset.projectId);
     card.addEventListener("click", open);
     card.addEventListener("keydown", e => {
@@ -1363,11 +1402,15 @@ function renderProjects(filter = "all") {
   });
 }
 
-document.querySelectorAll("#projectFilters .filter-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll("#projectFilters .filter-btn").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    renderProjects(btn.dataset.filter);
+const projectFilters = document.querySelectorAll("#projectFilters .filter-btn");
+projectFilters.forEach(button => {
+  button.addEventListener("click", () => {
+    projectFilters.forEach(filter => {
+      const selected = filter === button;
+      filter.classList.toggle("active", selected);
+      filter.setAttribute("aria-pressed", String(selected));
+    });
+    renderProjects(button.dataset.filter);
   });
 });
 
