@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
+  <meta name="theme-color" content="#f7f4ed" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sebastián Rodríguez Quintero — Arquitecto &amp; Especialista BIM</title>
   <link rel="canonical" href="https://srs1010.github.io/Portafolio/" />
@@ -26,8 +27,8 @@
   --bg-elevated: #171717;
   --border-subtle: rgba(255, 255, 255, 0.10);
   --border-strong: rgba(255, 255, 255, 0.28);
-  --accent-yellow: #F2C94C;
-  --accent-yellow-soft: rgba(242, 201, 76, 0.38);
+  --accent: #F2C94C;
+  --accent-soft: rgba(242, 201, 76, 0.38);
   --text-primary: #FFFFFF;
   --text-secondary: #A3A3A3;
   --text-muted: #6E6E6E;
@@ -51,7 +52,7 @@ body {
 img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 button, input, select, textarea { font: inherit; color: inherit; }
-:focus-visible { outline: 2px solid var(--accent-yellow); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .container { width: 100%; max-width: 72rem; margin: 0 auto; padding: 0 1.25rem; }
 @media (min-width: 640px) { .container { padding: 0 2rem; } }
@@ -63,7 +64,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   font-size: 0.75rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--accent-yellow);
+  color: var(--accent);
   margin: 0 0 0.5rem;
 }
 
@@ -83,7 +84,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   z-index: 40;
   background: rgba(0, 0, 0, 0.88);
   backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--accent-yellow-soft);
+  border-bottom: 1px solid var(--accent-soft);
 }
 
 .header-inner { height: 4rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
@@ -95,16 +96,16 @@ button, input, select, textarea { font: inherit; color: inherit; }
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--accent-yellow);
+  border: 1px solid var(--accent);
   background: #000000;
-  color: var(--accent-yellow);
+  color: var(--accent);
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   transition: background-color 0.25s ease, color 0.25s ease;
 }
-.brand:hover .brand-mark { background: var(--accent-yellow); color: #000000; }
+.brand:hover .brand-mark { background: var(--accent); color: #000000; }
 
 .brand-name { display: block; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.04em; }
 .brand-role { display: block; font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-secondary); letter-spacing: 0.08em; }
@@ -119,9 +120,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
-.menu-toggle:hover { background: var(--accent-yellow); color: #000000; border-color: var(--accent-yellow); }
+.menu-toggle:hover { background: var(--accent); color: #000000; border-color: var(--accent); }
 
-.nav-mobile { display: none; flex-direction: column; gap: 0.75rem; padding: 1rem 1.25rem; background: #080808; border-top: 1px solid var(--accent-yellow-soft); }
+.nav-mobile { display: none; flex-direction: column; gap: 0.75rem; padding: 1rem 1.25rem; background: #080808; border-top: 1px solid var(--accent-soft); }
 .nav-mobile.open { display: flex; }
 
 @media (min-width: 1024px) {
@@ -143,7 +144,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 
 .btn-primary { background: #FFFFFF; color: #000000; font-weight: 600; border-color: #FFFFFF; }
-.btn-primary:hover { background: var(--accent-yellow); border-color: var(--accent-yellow); color: #000000; }
+.btn-primary:hover { background: var(--accent); border-color: var(--accent); color: #000000; }
 .btn-secondary { background: transparent; color: #FFFFFF; border-color: var(--border-strong); }
 .btn-secondary:hover { background: #FFFFFF; color: #000000; border-color: #FFFFFF; }
 .btn-sm { padding: 0.5rem 1rem; font-size: 0.75rem; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; }
@@ -151,13 +152,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* Sections & Cards (Highlighted with architectural yellow border) */
 .section {
   padding: 4rem 0;
-  border-bottom: 1px solid var(--accent-yellow-soft);
+  border-bottom: 1px solid var(--accent-soft);
 }
 .section[id] {
-  border-top: 2px solid var(--accent-yellow);
+  border-top: 2px solid var(--accent);
 }
 .section[id] > .container {
-  border-left: 2px solid var(--accent-yellow-soft);
+  border-left: 2px solid var(--accent-soft);
   padding-left: 1.25rem;
 }
 @media (min-width: 640px) {
@@ -173,12 +174,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
   border: 1px solid var(--border-subtle);
   transition: border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.card:hover { border-color: var(--accent-yellow); }
+.card:hover { border-color: var(--accent); }
 
 .card-inverted {
   background: #FFFFFF;
   color: #000000;
-  border: 2px solid var(--accent-yellow);
+  border: 2px solid var(--accent);
 }
 
 .hero-grid { display: grid; grid-template-columns: 1fr; gap: 2.5rem; align-items: center; }
@@ -297,7 +298,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .stage-list { display: flex; flex-direction: column; gap: 0.5rem; }
 .stage-tab { width: 100%; text-align: left; padding: 1rem; background: transparent; border: none; border-left: 2px solid var(--border-subtle); cursor: pointer; transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
 .stage-tab:hover { background: #121212; }
-.stage-tab.active { border-left-color: var(--accent-yellow); background: var(--bg-elevated); }
+.stage-tab.active { border-left-color: var(--accent); background: var(--bg-elevated); }
 .stage-detail { padding: 1.75rem; }
 .bullet-list { list-style: none; padding: 0; margin: 1.25rem 0; display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.9rem; }
 .bullet-list li { display: flex; gap: 0.65rem; }
@@ -312,9 +313,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @media (min-width: 640px) { .form-row { grid-template-columns: repeat(2, 1fr); } }
 .field label { display: block; font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-secondary); margin-bottom: 0.45rem; }
 .field input, .field select, .field textarea { width: 100%; padding: 0.65rem 0.875rem; background: #000000; border: 1px solid var(--border-strong); font-size: 0.875rem; transition: border-color 0.2s ease; }
-.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent-yellow); outline: none; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); outline: none; }
 .feedback { font-family: var(--font-mono); font-size: 0.75rem; margin: 0; }
-.feedback.ok { color: var(--accent-yellow); }
+.feedback.ok { color: var(--accent); }
 .feedback.err { color: var(--text-secondary); }
 .hidden { display: none !important; }
 
@@ -324,7 +325,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* Modal */
 .modal-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(0, 0, 0, 0.88); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; padding: 1rem; }
-.modal-panel { width: 100%; max-width: 56rem; max-height: 90vh; overflow-y: auto; background: var(--bg-surface); border: 1px solid var(--accent-yellow-soft); border-top: 2px solid var(--accent-yellow); }
+.modal-panel { width: 100%; max-width: 56rem; max-height: 90vh; overflow-y: auto; background: var(--bg-surface); border: 1px solid var(--accent-soft); border-top: 2px solid var(--accent); }
 .modal-header { position: sticky; top: 0; background: rgba(15, 15, 15, 0.96); border-bottom: 1px solid var(--border-subtle); padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
 .modal-body { padding: 1.5rem; display: flex; flex-direction: column; gap: 1.5rem; }
 .specs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; padding: 1rem; background: #000000; border: 1px solid var(--border-subtle); }
@@ -335,8 +336,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* Real BIM-IN Revit Ribbon Showcase */
 .revit-ribbon {
   background: #0A0A0A;
-  border: 1px solid var(--accent-yellow-soft);
-  border-top: 2px solid var(--accent-yellow);
+  border: 1px solid var(--accent-soft);
+  border-top: 2px solid var(--accent);
   margin-bottom: 2rem;
   overflow: hidden;
 }
@@ -650,6 +651,7 @@ section[id] { scroll-margin-top: 5rem; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
 </style>
+  <link rel="stylesheet" href="./portfolio.css" />
 </head>
 <body>
 
@@ -665,7 +667,7 @@ section[id] { scroll-margin-top: 5rem; }
 
       <nav class="nav-desktop" aria-label="Navegación principal">
         <a href="#proyectos">Proyectos</a>
-        <a href="#addins">Add-ins</a>
+        <a href="#addins">BIM-IN</a>
         <a href="#trayectoria">Trayectoria</a>
         <a href="#certificaciones">Certificaciones</a>
         <a href="#metodologia">Metodología</a>
@@ -681,7 +683,7 @@ section[id] { scroll-margin-top: 5rem; }
 
     <div id="mobileMenu" class="nav-mobile">
       <a href="#proyectos">Proyectos</a>
-      <a href="#addins">Add-ins BIM</a>
+      <a href="#addins">BIM-IN</a>
       <a href="#trayectoria">Trayectoria</a>
       <a href="#certificaciones">Certificaciones Autodesk</a>
       <a href="#metodologia">Metodología ISO 19650</a>
@@ -690,45 +692,37 @@ section[id] { scroll-margin-top: 5rem; }
   </header>
 
   <main id="inicio">
-    <section class="section">
+    <section class="section hero-section">
       <div class="container">
         <div class="hero-grid">
           <div class="reveal visible">
             <p class="eyebrow">Arquitecto · Especialista en BIM</p>
-            <h1 class="hero-title">Sebastián Rodríguez Quintero</h1>
+            <h1 class="hero-title">Sebastián <em>Rodríguez Quintero</em></h1>
             <p class="hero-lead">
               Coordino modelos de arquitectura, estructura e instalaciones. Trabajo con nubes de puntos y desarrollo herramientas que automatizan la revisión de modelos en Revit.
             </p>
-            <div class="mono" style="display:flex;flex-wrap:wrap;gap:0.5rem 1rem;font-size:0.75rem;color:var(--text-secondary);margin-bottom:1.5rem">
-              <span>Bogotá D. C., Colombia</span>
-              <span style="color:#404040">/</span>
-              <a href="mailto:Sebasrq1010@gmail.com">Sebasrq1010@gmail.com</a>
-              <span style="color:#404040">/</span>
-              <a href="tel:+573144349903">(+57) 314 434 9903</a>
-            </div>
+            <p class="mono hero-location">Bogotá D. C., Colombia</p>
             <div class="hero-actions">
               <a href="#proyectos" class="btn btn-primary">Ver proyectos →</a>
-              <a href="#trayectoria" class="btn btn-secondary">Ver trayectoria</a>
-              <a href="https://linkedin.com/in/sebastianrq" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn ↗</a>
+              <a href="./assets/CV_Sebastian_Rodriguez_Quintero.pdf" class="btn btn-secondary" download>Descargar hoja de vida ↓</a>
             </div>
           </div>
 
-          <div class="card reveal visible">
+          <figure class="hero-plate reveal visible">
             <div class="hero-media-wrap">
               <img src="./assets/portfolio/e650b7b7cb48d6de.webp" fetchpriority="high" alt="Transición monocromática de nube de puntos láser LiDAR a modelo BIM LOD 350" />
               <div id="heroHud" class="hero-hud">
                 <div>
-                  <span class="mono" style="font-size:0.72rem;color:var(--text-secondary);text-transform:uppercase;display:block">Scan-to-BIM · ISO 19650</span>
+                  <span class="mono" style="display:block">Scan-to-BIM</span>
                   <strong style="font-size:0.9rem">Nube de Puntos → Gemelo Digital LOD 350</strong>
                 </div>
-                <span class="badge-inverted">QA / QC · CDE</span>
               </div>
             </div>
-            <div class="spec-strip">
-              <div>Revit 2025 &nbsp;/&nbsp; Navisworks Manage &nbsp;/&nbsp; ACC &amp; ReCap</div>
-              <button id="toggleHudBtn" type="button" class="link-btn">Ocultar ficha</button>
-            </div>
-          </div>
+            <figcaption class="spec-strip">
+              <span>Nube de puntos y modelo de condiciones existentes</span>
+              <button id="toggleHudBtn" type="button" class="link-btn" aria-controls="heroHud" aria-expanded="true">Ocultar ficha</button>
+            </figcaption>
+          </figure>
         </div>
 
         <div class="metrics-grid reveal">
@@ -802,7 +796,7 @@ section[id] { scroll-margin-top: 5rem; }
               <span class="ribbon-tab-active">BIM-IN.tab</span>
               <span style="color:var(--text-secondary)">Suite BIM-IN · Empresa · v1.0.0 · Haz clic en cualquier comando real para ver su ficha</span>
             </div>
-            <span style="color:#FFFFFF">44 Tests · CI/CD · Solo Lectura (0555)</span>
+            <span style="color:var(--text-primary)">44 Tests · CI/CD · Solo Lectura (0555)</span>
           </div>
 
           <div class="ribbon-panels">
@@ -884,19 +878,19 @@ section[id] { scroll-margin-top: 5rem; }
 
         <div class="four-col-grid reveal" style="margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--border-subtle)">
           <div class="card" style="padding:1.25rem">
-            <span class="mono" style="font-size:0.72rem;color:#FFFFFF;text-transform:uppercase">Arquitectura Modular</span>
+            <span class="mono" style="font-size:0.72rem;color:var(--text-primary);text-transform:uppercase">Arquitectura Modular</span>
             <p style="margin:0.4rem 0 0;font-size:0.82rem;color:var(--text-secondary)">Núcleo compartido <span class="mono">bim_core</span> + <span class="mono">biblio_in</span> con compatibilidad Revit 2024–2026+ e IDs 64-bit.</p>
           </div>
           <div class="card" style="padding:1.25rem">
-            <span class="mono" style="font-size:0.72rem;color:#FFFFFF;text-transform:uppercase">Solo Lectura (TI)</span>
+            <span class="mono" style="font-size:0.72rem;color:var(--text-primary);text-transform:uppercase">Solo Lectura (TI)</span>
             <p style="margin:0.4rem 0 0;font-size:0.82rem;color:var(--text-secondary)">Verificada en directorios protegidos (<span class="mono">chmod 0555</span>) con caché, logs rotativos y borradores en <span class="mono">%LOCALAPPDATA%</span>.</p>
           </div>
           <div class="card" style="padding:1.25rem">
-            <span class="mono" style="font-size:0.72rem;color:#FFFFFF;text-transform:uppercase">44 Pruebas &amp; CI/CD</span>
+            <span class="mono" style="font-size:0.72rem;color:var(--text-primary);text-transform:uppercase">44 Pruebas &amp; CI/CD</span>
             <p style="margin:0.4rem 0 0;font-size:0.82rem;color:var(--text-secondary)">Suite automatizada <span class="mono">pytest</span> (Gates 0–3), GitHub Actions, pre-push guardrails y empaquetado verificable SHA-256.</p>
           </div>
           <div class="card" style="padding:1.25rem">
-            <span class="mono" style="font-size:0.72rem;color:#FFFFFF;text-transform:uppercase">OOXML &amp; WPF Nativo</span>
+            <span class="mono" style="font-size:0.72rem;color:var(--text-primary);text-transform:uppercase">OOXML &amp; WPF Nativo</span>
             <p style="margin:0.4rem 0 0;font-size:0.82rem;color:var(--text-secondary)">Interfaces WPF XAML nativas y generación directa de reportes Excel OOXML sin depender de Dynamo.</p>
           </div>
         </div>
@@ -910,6 +904,16 @@ section[id] { scroll-margin-top: 5rem; }
           <h2 class="section-title">Experiencia en BIM, Interventoría y GIS</h2>
         </div>
 
+        <div id="hoja-de-vida" class="cv-card">
+          <div>
+            <h3 class="cv-title">Hoja de vida</h3>
+            <p>Experiencia BIM, formación, certificaciones y proyectos independientes.</p>
+          </div>
+          <div class="cv-download">
+            <a href="./assets/CV_Sebastian_Rodriguez_Quintero.pdf" class="btn btn-primary" download>Descargar PDF ↓</a>
+            <span class="mono">PDF · 2 páginas</span>
+          </div>
+        </div>
         <div class="reveal">
           <article class="card role-card">
             <div class="role-header">
@@ -920,12 +924,12 @@ section[id] { scroll-margin-top: 5rem; }
               <span class="badge-inverted">Octubre 2026 – Actualidad</span>
             </div>
             <ul class="role-bullets">
-              <li><span class="mono" style="color:#FFFFFF">—</span>Aplicación y seguimiento de estándares, protocolos y procedimientos BIM.</li>
-              <li><span class="mono" style="color:#FFFFFF">—</span>Revisión de requisitos de información y criterios de calidad de modelos.</li>
-              <li><span class="mono" style="color:#FFFFFF">—</span>Articulación de modelado y coordinación entre ARQ, EST e instalaciones MEP.</li>
-              <li><span class="mono" style="color:#FFFFFF">—</span>Implementación de auditorías, controles QA/QC y gestión CDE bajo ISO 19650.</li>
-              <li><span class="mono" style="color:#FFFFFF">—</span>Desarrollo de add-ins a medida para coordinación BIM y automatización de procesos de modelado.</li>
-              <li><span class="mono" style="color:#FFFFFF">—</span>Optimización de flujos de trabajo, estandarización de parámetros y control técnico automatizado.</li>
+              <li><span class="mono" style="color:var(--text-primary)">—</span>Aplicación y seguimiento de estándares, protocolos y procedimientos BIM.</li>
+              <li><span class="mono" style="color:var(--text-primary)">—</span>Revisión de requisitos de información y criterios de calidad de modelos.</li>
+              <li><span class="mono" style="color:var(--text-primary)">—</span>Articulación de modelado y coordinación entre ARQ, EST e instalaciones MEP.</li>
+              <li><span class="mono" style="color:var(--text-primary)">—</span>Implementación de auditorías, controles QA/QC y gestión CDE bajo ISO 19650.</li>
+              <li><span class="mono" style="color:var(--text-primary)">—</span>Desarrollo de add-ins a medida para coordinación BIM y automatización de procesos de modelado.</li>
+              <li><span class="mono" style="color:var(--text-primary)">—</span>Optimización de flujos de trabajo, estandarización de parámetros y control técnico automatizado.</li>
             </ul>
           </article>
 
@@ -938,10 +942,10 @@ section[id] { scroll-margin-top: 5rem; }
               <span class="mono" style="font-size:0.75rem;color:var(--text-secondary)">Mayo 2024 – Marzo 2026</span>
             </div>
             <ul class="role-bullets">
-              <li><span class="mono" style="color:#FFFFFF">—</span>Desarrollo y gestión de modelos multidisciplinarios (ARQ, EST e instalaciones) en Revit.</li>
-              <li><span class="mono" style="color:#FFFFFF">—</span>Revisión de modelos para detectar inconsistencias e interferencias técnicas.</li>
-              <li><span class="mono" style="color:#FFFFFF">—</span>Integración multidisciplinar y gestión de entregables en Autodesk Construction Cloud (ACC).</li>
-              <li><span class="mono" style="color:#FFFFFF">—</span>Modelado de condiciones existentes a partir de nubes de puntos y reportes de seguimiento.</li>
+              <li><span class="mono" style="color:var(--text-primary)">—</span>Desarrollo y gestión de modelos multidisciplinarios (ARQ, EST e instalaciones) en Revit.</li>
+              <li><span class="mono" style="color:var(--text-primary)">—</span>Revisión de modelos para detectar inconsistencias e interferencias técnicas.</li>
+              <li><span class="mono" style="color:var(--text-primary)">—</span>Integración multidisciplinar y gestión de entregables en Autodesk Construction Cloud (ACC).</li>
+              <li><span class="mono" style="color:var(--text-primary)">—</span>Modelado de condiciones existentes a partir de nubes de puntos y reportes de seguimiento.</li>
             </ul>
           </article>
 
@@ -949,19 +953,19 @@ section[id] { scroll-margin-top: 5rem; }
             <article class="card" style="padding:1.25rem">
               <span class="mono" style="font-size:0.72rem;color:var(--text-muted)">Sep 2023 – May 2024</span>
               <h3 style="margin:0.3rem 0 0.15rem;font-size:1rem">Residente de Interventoría</h3>
-              <p class="mono" style="margin:0 0 0.5rem;font-size:0.72rem;color:rgba(255,255,255,0.8)">INDESCO S.A.S. BIC</p>
+              <p class="mono" style="margin:0 0 0.5rem;font-size:0.72rem;color:var(--text-secondary)">INDESCO S.A.S. BIC</p>
               <p style="margin:0;font-size:0.82rem;color:var(--text-secondary)">Seguimiento y control de actividades en obra desde la interventoría, verificando información técnica y condiciones de ejecución.</p>
             </article>
             <article class="card" style="padding:1.25rem">
               <span class="mono" style="font-size:0.72rem;color:var(--text-muted)">May 2023 – Sep 2023</span>
               <h3 style="margin:0.3rem 0 0.15rem;font-size:1rem">Modelador BIM</h3>
-              <p class="mono" style="margin:0 0 0.5rem;font-size:0.72rem;color:rgba(255,255,255,0.8)">ARPLAN COLOMBIA</p>
+              <p class="mono" style="margin:0 0 0.5rem;font-size:0.72rem;color:var(--text-secondary)">ARPLAN COLOMBIA</p>
               <p style="margin:0;font-size:0.82rem;color:var(--text-secondary)">Modelado ARQ/EST/MEP en Revit, creación de familias y parámetros, planos detallados y consistencia entre disciplinas.</p>
             </article>
             <article class="card" style="padding:1.25rem">
               <span class="mono" style="font-size:0.72rem;color:var(--text-muted)">Jun 2018 – Dic 2018</span>
               <h3 style="margin:0.3rem 0 0.15rem;font-size:1rem">Analista GIS</h3>
-              <p class="mono" style="margin:0 0 0.5rem;font-size:0.72rem;color:rgba(255,255,255,0.8)">GEOCAT INGENIERÍA S.A.S.</p>
+              <p class="mono" style="margin:0 0 0.5rem;font-size:0.72rem;color:var(--text-secondary)">GEOCAT INGENIERÍA S.A.S.</p>
               <p style="margin:0;font-size:0.82rem;color:var(--text-secondary)">Procesamiento de imágenes satelitales y fotografía aérea; gestión de información geográfica y catastral.</p>
             </article>
           </div>
@@ -1000,36 +1004,36 @@ section[id] { scroll-margin-top: 5rem; }
         <div class="card reveal" style="padding:1.75rem">
           <div class="role-header" style="margin-bottom:1.5rem">
             <h3 style="margin:0;font-size:1rem">Certificaciones Técnicas Autodesk Authorized Training Center</h3>
-            <span class="mono" style="font-size:0.75rem;color:#FFFFFF">6 CERTIFICACIONES · 828 HORAS</span>
+            <span class="mono" style="font-size:0.75rem;color:var(--text-primary)">6 CERTIFICACIONES · 828 HORAS</span>
           </div>
           <div class="three-col-grid">
             <div class="cert-box">
-              <span class="mono" style="font-size:0.72rem;color:#FFFFFF">Revit MEP 2025 · 108 h</span>
+              <span class="mono" style="font-size:0.72rem;color:var(--text-primary)">Revit MEP 2025 · 108 h</span>
               <p style="margin:0.35rem 0;font-size:0.88rem;color:#E5E5E5">Modelado y gestión de la información de instalaciones</p>
               <span class="mono" style="font-size:0.72rem;color:var(--text-muted)">Marzo 2026</span>
             </div>
             <div class="cert-box">
-              <span class="mono" style="font-size:0.72rem;color:#FFFFFF">Revit 2025 · 144 h</span>
+              <span class="mono" style="font-size:0.72rem;color:var(--text-primary)">Revit 2025 · 144 h</span>
               <p style="margin:0.35rem 0;font-size:0.88rem;color:#E5E5E5">Trabajo final: Proyecto BIM aplicado</p>
               <span class="mono" style="font-size:0.72rem;color:var(--text-muted)">Diciembre 2025</span>
             </div>
             <div class="cert-box">
-              <span class="mono" style="font-size:0.72rem;color:#FFFFFF">Navisworks Manage 2025 · 144 h</span>
+              <span class="mono" style="font-size:0.72rem;color:var(--text-primary)">Navisworks Manage 2025 · 144 h</span>
               <p style="margin:0.35rem 0;font-size:0.88rem;color:#E5E5E5">Trabajo colaborativo y coordinación técnica de modelos</p>
               <span class="mono" style="font-size:0.72rem;color:var(--text-muted)">Noviembre 2025</span>
             </div>
             <div class="cert-box">
-              <span class="mono" style="font-size:0.72rem;color:#FFFFFF">Navisworks Manage 2025 · 144 h</span>
+              <span class="mono" style="font-size:0.72rem;color:var(--text-primary)">Navisworks Manage 2025 · 144 h</span>
               <p style="margin:0.35rem 0;font-size:0.88rem;color:#E5E5E5">Gestión de la información en costos, tiempo y sostenibilidad</p>
               <span class="mono" style="font-size:0.72rem;color:var(--text-muted)">Octubre 2025</span>
             </div>
             <div class="cert-box">
-              <span class="mono" style="font-size:0.72rem;color:#FFFFFF">Revit Structure 2025 · 144 h</span>
+              <span class="mono" style="font-size:0.72rem;color:var(--text-primary)">Revit Structure 2025 · 144 h</span>
               <p style="margin:0.35rem 0;font-size:0.88rem;color:#E5E5E5">Modelado y gestión de la información estructural</p>
               <span class="mono" style="font-size:0.72rem;color:var(--text-muted)">Junio 2025</span>
             </div>
             <div class="cert-box">
-              <span class="mono" style="font-size:0.72rem;color:#FFFFFF">Revit 2025 · 144 h</span>
+              <span class="mono" style="font-size:0.72rem;color:var(--text-primary)">Revit 2025 · 144 h</span>
               <p style="margin:0.35rem 0;font-size:0.88rem;color:#E5E5E5">Modelado y gestión de la información arquitectónica</p>
               <span class="mono" style="font-size:0.72rem;color:var(--text-muted)">Mayo 2025</span>
             </div>
@@ -1052,19 +1056,19 @@ section[id] { scroll-margin-top: 5rem; }
 
         <div class="four-col-grid reveal">
           <div class="card" style="padding:1.25rem">
-            <span class="mono" style="font-size:0.72rem;color:#FFFFFF;text-transform:uppercase">01 · Coordinación BIM</span>
+            <span class="mono" style="font-size:0.72rem;color:var(--text-primary);text-transform:uppercase">01 · Coordinación BIM</span>
             <p style="margin:0.4rem 0 0;font-size:0.82rem;color:var(--text-secondary)">Arquitectura, estructuras y MEP/HVAC; coordinación multidisciplinaria; revisión de modelos; QA/QC; gestión de entregables.</p>
           </div>
           <div class="card" style="padding:1.25rem">
-            <span class="mono" style="font-size:0.72rem;color:#FFFFFF;text-transform:uppercase">02 · Normativa y Gestión</span>
+            <span class="mono" style="font-size:0.72rem;color:var(--text-primary);text-transform:uppercase">02 · Normativa y Gestión</span>
             <p style="margin:0.4rem 0 0;font-size:0.82rem;color:var(--text-secondary)">Serie ISO 19650; BEP; Entorno Común de Datos (CDE); requisitos de información; trazabilidad y control de calidad.</p>
           </div>
           <div class="card" style="padding:1.25rem">
-            <span class="mono" style="font-size:0.72rem;color:#FFFFFF;text-transform:uppercase">03 · Software &amp; Add-ins</span>
+            <span class="mono" style="font-size:0.72rem;color:var(--text-primary);text-transform:uppercase">03 · Software &amp; Add-ins</span>
             <p style="margin:0.4rem 0 0;font-size:0.82rem;color:var(--text-secondary)">Autodesk Revit; Navisworks Manage (avanzado); Autodesk Construction Cloud (ACC); Autodesk ReCap; Dynamo; desarrollo de add-ins BIM.</p>
           </div>
           <div class="card" style="padding:1.25rem">
-            <span class="mono" style="font-size:0.72rem;color:#FFFFFF;text-transform:uppercase">04 · Modelos Digitales</span>
+            <span class="mono" style="font-size:0.72rem;color:var(--text-primary);text-transform:uppercase">04 · Modelos Digitales</span>
             <p style="margin:0.4rem 0 0;font-size:0.82rem;color:var(--text-secondary)">Nubes de puntos; escaneo láser; modelado de condiciones existentes; gemelos digitales; nivel de desarrollo LOD 350.</p>
           </div>
         </div>
@@ -1158,11 +1162,11 @@ section[id] { scroll-margin-top: 5rem; }
         <div id="modalSpecs" class="specs-grid"></div>
         <div class="two-col-grid">
           <div>
-            <p class="eyebrow" style="color:#FFFFFF">Alcance del Proyecto</p>
+            <p class="eyebrow" style="color:var(--text-primary)">Alcance del Proyecto</p>
             <p id="modalChallenge" style="margin:0;font-size:0.9rem;color:var(--text-secondary)"></p>
           </div>
           <div>
-            <p class="eyebrow" style="color:#FFFFFF">Desarrollo BIM &amp; Resultados</p>
+            <p class="eyebrow" style="color:var(--text-primary)">Desarrollo BIM &amp; Resultados</p>
             <p id="modalSolution" style="margin:0;font-size:0.9rem;color:var(--text-secondary)"></p>
           </div>
         </div>
@@ -1318,7 +1322,7 @@ function renderProjects(filter = "all") {
         </div>
         <div class="project-footer">
           <span>${p.role}</span>
-          <span style="color: #FFFFFF;white-space:nowrap">Ver ficha →</span>
+          <span style="white-space:nowrap">Ver ficha →</span>
         </div>
       </div>
     </article>
@@ -1686,7 +1690,7 @@ function renderAddins(filter = "all") {
         </div>
         <div class="project-footer">
           <span>${item.tools.slice(0, 2).join(" · ")}</span>
-          <span style="color: #FFFFFF;white-space:nowrap">Ampliar interfaz →</span>
+          <span style="white-space:nowrap">Ampliar interfaz →</span>
         </div>
       </div>
     </article>
@@ -1790,9 +1794,9 @@ function renderMethodology(activeIndex = 0) {
   stageList.innerHTML = STAGES.map((s, idx) => `
     <button type="button" class="stage-tab ${idx === activeIndex ? "active" : ""}" data-stage="${idx}">
       <div style="display:flex;gap:0.75rem;align-items:baseline">
-        <span class="mono" style="font-size:0.75rem;color:${idx === activeIndex ? "#FFFFFF" : "var(--text-muted)"}">${s.num}</span>
+        <span class="mono" style="font-size:0.75rem;color:${idx === activeIndex ? "var(--text-primary)" : "var(--text-muted)"}">${s.num}</span>
         <div>
-          <div style="font-size:0.9rem;font-weight:600;color:${idx === activeIndex ? "#FFFFFF" : "var(--text-secondary)"}">${s.title}</div>
+          <div style="font-size:0.9rem;font-weight:600;color:${idx === activeIndex ? "var(--text-primary)" : "var(--text-secondary)"}">${s.title}</div>
           <div class="mono" style="font-size:0.72rem;color:var(--text-muted);margin-top:2px">${s.subtitle}</div>
         </div>
       </div>
@@ -1823,6 +1827,7 @@ const heroHud = document.getElementById("heroHud");
 const toggleHudBtn = document.getElementById("toggleHudBtn");
 toggleHudBtn.addEventListener("click", () => {
   const hidden = heroHud.classList.toggle("hidden");
+  toggleHudBtn.setAttribute("aria-expanded", String(!hidden));
   toggleHudBtn.textContent = hidden ? "Mostrar ficha" : "Ocultar ficha";
 });
 
